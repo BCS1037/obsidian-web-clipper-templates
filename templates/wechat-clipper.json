@@ -1,0 +1,53 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "WeChat",
+	"behavior": "create",
+	"noteContentFormat": "{{content}}",
+	"properties": [
+		{
+			"name": "created",
+			"value": "{{date}}",
+			"type": "date"
+		},
+		{
+			"name": "title",
+			"value": "{{title}}",
+			"type": "text"
+		},
+		{
+			"name": "published",
+			"value": "{{selector:#publish_time}}",
+			"type": "date"
+		},
+		{
+			"name": "author",
+			"value": "{{author|split:\\\", \\\"|wikilink|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "source",
+			"value": "{{url}}",
+			"type": "text"
+		},
+		{
+			"name": "cover",
+			"value": "{{meta:property:og:image}}",
+			"type": "text"
+		},
+		{
+			"name": "tags",
+			"value": "{{\\\"3-5 tags for this article. Rules: Chinese only (keep proper nouns/brands in original language, e.g. GPT, iPhone); no spaces in any tag (use hyphens for multi-word English terms); output tags separated by commas only, no # or explanation. Example output: 机器学习,神经网络,GPT,AI应用\\\"|split:\\\",\\\"|join}}",
+			"type": "multitext"
+		},
+		{
+			"name": "comments",
+			"value": "{{\\\"Summarize the core point of this article in one sentence. Requirements: concise language, state the conclusion directly, do not start with 「this article」or 「this paper」\\\"}}",
+			"type": "text"
+		}
+	],
+	"triggers": [
+		"https://mp.weixin.qq.com"
+	],
+	"noteNameFormat": "{{title}}",
+	"path": "@Inbox/Clippings"
+}
